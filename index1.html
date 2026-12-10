@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vanity Booth</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Vanity Booth</h1><button id="home" hidden>Home</button></header>
+<p id="msg" role="status"></p>
+
+<main id="menu" class="cards">
+  <button data-go="booth"><b>Photobooth</b>Strips, stickers, filters</button>
+  <button data-go="fog"><b>Fog mirror</b>Blow, then write</button>
+  <button data-go="lip"><b>Lipstick mirror</b>Palm starts, fist stops</button>
+</main>
+
+<main id="booth" class="split" hidden>
+  <section><video id="cam" class="flip" autoplay playsinline muted></video><div id="count"></div>
+    <canvas id="strip"></canvas></section>
+  <section>
+    <label>Photos <select id="num"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+    <label>Template <select id="tpl"><option>Cherry Kiss</option><option>Pearl Cream</option><option>Film Noir</option></select></label>
+    <label>Filter <select id="filter"><option>None</option><option>Black and white</option><option>Sepia</option><option>Rosy</option></select></label>
+    <div class="row"><button id="snap" class="main">Take photos</button><label class="btn">Gallery<input id="file" type="file" accept="image/*" multiple hidden></label></div>
+    <div class="row" id="stickers"><button>✨</button><button>💋</button><button>🎀</button><button>❤️</button></div>
+    <label>Sticker size <input id="size" type="range" min="40" max="220" value="90"></label>
+    <p>Drag a sticker to move it. Double-tap to remove it.</p>
+    <div class="row"><button id="clearB">Start over</button><button id="saveB" class="main">Download strip</button></div>
+  </section>
+</main>
+
+<main id="mirror" class="split" hidden>
+  <section><div id="stage"><video id="mcam" class="flip" autoplay playsinline muted></video><canvas id="draw"></canvas>
+    <svg id="stick" viewBox="-30 -170 60 170" hidden><g><path id="tip" d="M0 0Q14-8 14-18V-56H-14V-14Q-12-3 0 0Z"/><rect x="-18" y="-94" width="36" height="40" rx="4" fill="#d9a95b"/><rect x="-22" y="-170" width="44" height="78" rx="9" fill="#1a1012"/><path d="M-7-15V-48M-11-108V-158" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></g></svg>
+  </div></section>
+  <section>
+    <p id="hint"></p>
+    <div class="row" id="shades"></div>
+    <div class="row"><button id="fogBtn">Add fog</button><button id="undo">Undo</button><button id="clearM">Clear</button><button id="saveM" class="main">Save photo</button></div>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
